@@ -1,0 +1,35 @@
+{
+  "projects": [
+    {
+      "name": "Northstar Mobile",
+      "owner": "Maya Chen",
+      "status": "On track",
+      "recentActivity": "Prototype review completed yesterday",
+      "priority": "High",
+      "summary": "Preparing the next mobile release for beta testers."
+    },
+    {
+      "name": "Customer Insights Hub",
+      "owner": "Jordan Ellis",
+      "status": "At risk",
+      "recentActivity": "Data-source access is awaiting approval",
+      "priority": "High",
+      "summary": "Centralizing feedback and support trends for the success team."
+    },
+    {
+      "name": "Spring Launch Campaign",
+      "owner": "Priya Nair",
+      "status": "In progress",
+      "recentActivity": "Creative brief shared with partners this morning",
+      "priority": "Medium",
+      "summary": "Coordinating launch messaging across web, email, and social."
+    },
+    {
+      "name": "Workspace Refresh",
+      "owner": "Luis Romero",
+      "status": "Complete",
+      "recentActivity": "Final handoff accepted on Friday",
+      "priority": "Low"
+    }
+  ]
+}

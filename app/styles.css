@@ -1,0 +1,600 @@
+/* Project Pulse — calm, information-dense dashboard foundation */
+:root {
+  color-scheme: light;
+  --ink-950: #172033;
+  --ink-800: #2a3851;
+  --ink-600: #52617a;
+  --ink-500: #687792;
+  --ink-300: #cbd4e2;
+  --ink-200: #e3e8f0;
+  --ink-100: #f0f3f8;
+  --canvas: #f7f9fc;
+  --surface: #ffffff;
+  --accent: #3156c9;
+  --accent-dark: #233f9c;
+  --accent-soft: #e9edff;
+  --success: #176b4d;
+  --success-soft: #e7f5ee;
+  --warning: #8a5310;
+  --warning-soft: #fff3dc;
+  --danger: #a53d3d;
+  --danger-soft: #fdecec;
+  --shadow-sm: 0 1px 2px rgb(23 32 51 / 5%), 0 5px 16px rgb(23 32 51 / 4%);
+  --shadow-md: 0 12px 30px rgb(23 32 51 / 9%), 0 2px 6px rgb(23 32 51 / 5%);
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --content-width: 76rem;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  font-synthesis: none;
+  line-height: 1.5;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 18rem;
+  background: var(--canvas);
+}
+
+body {
+  min-width: 18rem;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(circle at 85% -10%, #e8edff 0, transparent 30rem),
+    var(--canvas);
+  color: var(--ink-950);
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: var(--accent-dark);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #f0a900;
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+
+/* Page shell and header */
+.app-shell,
+.page-shell,
+.page-width,
+main {
+  width: min(100% - 2rem, var(--content-width));
+  margin-inline: auto;
+}
+
+.site-header {
+  padding-top: 1px;
+}
+
+.page-header,
+.dashboard-header,
+.site-header .page-width {
+  padding-block: clamp(2.5rem, 7vw, 5.25rem) 2rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.6rem;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  max-width: 14ch;
+  margin-bottom: 0.75rem;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  letter-spacing: -0.045em;
+  line-height: 1.06;
+}
+
+h2 {
+  margin-bottom: 0.5rem;
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+h3 {
+  margin-bottom: 0;
+  font-size: 1.08rem;
+  line-height: 1.3;
+}
+
+.intro,
+.dashboard-description {
+  max-width: 55ch;
+  margin-bottom: 0;
+  color: var(--ink-600);
+  font-size: 1rem;
+}
+
+/* The dashboard remains useful even before cards arrive. */
+.dashboard {
+  padding-bottom: 4rem;
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-block: 0 1.5rem;
+}
+
+.dashboard-header > :only-child {
+  width: 100%;
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.section-heading p {
+  margin-bottom: 0;
+}
+
+.project-count {
+  color: var(--ink-500);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.dashboard-header p:last-child {
+  margin-bottom: 0;
+}
+
+.project-grid,
+.projects-grid,
+.project-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Cards */
+.project-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1.15rem;
+  min-height: 15rem;
+  padding: 1.35rem;
+  overflow: hidden;
+  border: 1px solid var(--ink-200);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 160ms ease, box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.project-card > article {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.project-card:hover {
+  border-color: #b7c3da;
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.project-card__top,
+.card-header,
+.project-header,
+.card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.project-card h3,
+.project-card__name,
+.project-name {
+  overflow-wrap: anywhere;
+}
+
+.project-card__summary,
+.summary,
+.project-summary {
+  flex: 1;
+  margin: 0;
+  color: var(--ink-600);
+  font-size: 0.92rem;
+}
+
+.project-card__meta,
+.project-meta,
+.card-meta,
+.project-details {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--ink-100);
+}
+
+.project-card__meta > div,
+.project-meta > div,
+.card-meta > div,
+.project-details > div {
+  display: grid;
+  grid-template-columns: minmax(5.5rem, 0.7fr) 1fr;
+  gap: 0.5rem;
+  align-items: baseline;
+}
+
+.project-card dt,
+.project-card__label,
+.meta-label,
+.project-details dt {
+  color: var(--ink-500);
+  font-size: 0.71rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.project-card dd,
+.project-card__value,
+.meta-value,
+.project-details dd {
+  min-width: 0;
+  margin: 0;
+  color: var(--ink-800);
+  overflow-wrap: anywhere;
+}
+
+/* Badges use both text and a distinct shape/symbol cue. */
+.status-badge,
+.priority-badge,
+.badge,
+.project-status,
+.project-priority {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.38rem;
+  flex: 0 0 auto;
+  padding: 0.3rem 0.58rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 0.025em;
+  white-space: nowrap;
+}
+
+.status-badge::before,
+.priority-badge::before,
+.badge::before,
+.project-status::before,
+.project-priority::before {
+  font-size: 0.8em;
+  line-height: 1;
+}
+
+.status-badge::before {
+  content: "●";
+}
+
+.priority-badge::before {
+  content: "▲";
+}
+
+.project-status::before {
+  content: "●";
+}
+
+.project-priority::before {
+  content: "▲";
+}
+
+/* Keep an unknown value legible without implying a status or priority. */
+.status-badge,
+.project-status,
+.priority-badge,
+.project-priority {
+  color: var(--ink-600);
+  background: var(--ink-100);
+}
+
+/* Status variants use both color and a distinct symbol for quick scanning. */
+.status-on-track,
+.status-active,
+.is-active,
+[data-status="on-track"],
+[data-status="active"],
+.project-status[data-status="on-track"],
+.project-status[data-status="active"] {
+  color: var(--success);
+  background: var(--success-soft);
+}
+
+.status-on-track::before,
+[data-status="on-track"]::before {
+  content: "●";
+}
+
+.status-at-risk,
+.status-planning,
+.status-pending,
+.status-on-hold,
+.is-pending,
+[data-status="at-risk"],
+[data-status="planning"],
+[data-status="pending"],
+[data-status="on-hold"],
+.project-status[data-status="at-risk"] {
+  color: var(--warning);
+  background: var(--warning-soft);
+}
+
+.status-at-risk::before,
+[data-status="at-risk"]::before {
+  content: "▲";
+}
+
+.status-in-progress,
+[data-status="in-progress"],
+.project-status[data-status="in-progress"] {
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+}
+
+.status-in-progress::before,
+[data-status="in-progress"]::before {
+  content: "◐";
+}
+
+.status-complete,
+.status-completed,
+.status-done,
+.is-complete,
+[data-status="complete"],
+[data-status="completed"],
+[data-status="done"],
+.project-status[data-status="complete"],
+.project-status[data-status="completed"] {
+  color: var(--success);
+  background: var(--success-soft);
+}
+
+.status-complete::before,
+.status-completed::before,
+[data-status="complete"]::before,
+[data-status="completed"]::before {
+  content: "✓";
+}
+
+.status-blocked,
+.status-error,
+.is-blocked,
+[data-status="blocked"],
+[data-status="error"] {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+
+/* Priority variants use a different shape at each level, not color alone. */
+.priority-high,
+.priority-urgent,
+[data-priority="high"],
+[data-priority="urgent"],
+.project-priority[data-priority="high"],
+.project-priority[data-priority="urgent"] {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.priority-high::before,
+[data-priority="high"]::before {
+  content: "▲";
+}
+
+.priority-medium,
+[data-priority="medium"],
+.project-priority[data-priority="medium"] {
+  color: var(--warning);
+  background: var(--warning-soft);
+}
+
+.priority-medium::before,
+[data-priority="medium"]::before {
+  content: "◆";
+}
+
+.priority-low,
+[data-priority="low"],
+.project-priority[data-priority="low"] {
+  color: var(--success);
+  background: var(--success-soft);
+}
+
+.priority-low::before,
+[data-priority="low"]::before {
+  content: "▾";
+}
+
+/* Loading, error, and empty states share a stable, centered treatment. */
+.loading-state,
+.error-state,
+.empty-state,
+.state-message,
+.dashboard-state,
+.is-loading,
+.has-error,
+.is-empty {
+  display: grid;
+  min-height: 13rem;
+  place-items: center;
+  padding: 2rem;
+  border: 1px dashed var(--ink-300);
+  border-radius: var(--radius-lg);
+  background: rgb(255 255 255 / 72%);
+  color: var(--ink-600);
+  text-align: center;
+}
+
+/* Keep dynamically hidden states hidden even when a state class is present. */
+[hidden] {
+  display: none !important;
+}
+
+.loading-state > *,
+.error-state > *,
+.empty-state > *,
+.state-message > *,
+.dashboard-state > * {
+  max-width: 42ch;
+}
+
+.loading-state::before,
+.is-loading::before,
+#loading-state::before {
+  width: 1.55rem;
+  height: 1.55rem;
+  margin: 0 auto 0.75rem;
+  border: 3px solid var(--ink-200);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  content: "";
+  animation: pulse-spin 800ms linear infinite;
+}
+
+.error-state,
+.has-error,
+#error-state {
+  border-color: #efb4b4;
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.empty-state::before,
+.error-state::before,
+#empty-state::before,
+#error-state::before {
+  display: block;
+  margin-bottom: 0.55rem;
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.empty-state::before,
+#empty-state::before {
+  content: "○";
+}
+
+.error-state::before,
+.has-error::before,
+#error-state::before {
+  content: "!";
+}
+
+.state-title {
+  margin-bottom: 0.35rem;
+  color: var(--ink-800);
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.state-message p:last-child,
+.loading-state p:last-child,
+.error-state p:last-child,
+.empty-state p:last-child {
+  margin-bottom: 0;
+}
+
+@keyframes pulse-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 42rem) {
+  .app-shell,
+  .page-shell,
+  .page-width,
+  main {
+    width: min(100% - 1.25rem, var(--content-width));
+  }
+
+  .page-header,
+  .dashboard-header,
+  .site-header .page-width {
+    padding-block: 2rem 1.25rem;
+  }
+
+  .dashboard-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .project-card {
+    min-height: 0;
+    padding: 1.1rem;
+  }
+}
+
+@media (min-width: 62rem) {
+  .project-grid,
+  .projects-grid,
+  .project-list {
+    gap: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

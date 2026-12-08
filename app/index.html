@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Project Pulse</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="page-width">
+        <p class="eyebrow">Portfolio overview</p>
+        <h1>Project Pulse</h1>
+        <p class="intro">A quick view of your team's active project work.</p>
+      </div>
+    </header>
+
+    <main class="page-width">
+      <section class="dashboard" aria-labelledby="projects-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Current work</p>
+            <h2 id="projects-heading">Projects</h2>
+          </div>
+          <p id="project-count" class="project-count" aria-live="polite"></p>
+        </div>
+
+        <div id="loading-state" class="dashboard-state" role="status">
+          Loading projects…
+        </div>
+        <div id="error-state" class="dashboard-state" role="alert" hidden>
+          We couldn't load the project data. Please check the data source and try again.
+        </div>
+        <div id="empty-state" class="dashboard-state" role="status" hidden>
+          No projects are available yet. Add a project to project-data.json to get started.
+        </div>
+
+        <ul id="project-list" class="project-list" aria-label="Project list" hidden></ul>
+      </section>
+    </main>
+
+    <template id="project-card-template">
+      <li class="project-card">
+        <article>
+          <div class="card-heading">
+            <h3 class="project-name"></h3>
+            <span class="project-priority"></span>
+          </div>
+          <dl class="project-details">
+            <div>
+              <dt>Owner</dt>
+              <dd class="project-owner"></dd>
+            </div>
+            <div>
+              <dt>Status</dt>
+              <dd class="project-status"></dd>
+            </div>
+            <div>
+              <dt>Recent activity</dt>
+              <dd class="project-activity"></dd>
+            </div>
+          </dl>
+          <p class="project-summary" hidden></p>
+        </article>
+      </li>
+    </template>
+
+    <script>
+      (() => {
+        const loadingState = document.querySelector("#loading-state");
+        const errorState = document.querySelector("#error-state");
+        const emptyState = document.querySelector("#empty-state");
+        const projectList = document.querySelector("#project-list");
+        const projectCount = document.querySelector("#project-count");
+        const cardTemplate = document.querySelector("#project-card-template");
+        const requiredFields = ["name", "owner", "status", "recentActivity", "priority"];
+
+        function setState(state) {
+          loadingState.hidden = state !== "loading";
+          errorState.hidden = state !== "error";
+          emptyState.hidden = state !== "empty";
+          projectList.hidden = state !== "ready";
+        }
+
+        function isValidProject(project) {
+          return project !== null &&
+            typeof project === "object" &&
+            requiredFields.every((field) =>
+              typeof project[field] === "string" && project[field].trim().length > 0
+            );
+        }
+
+        function normalizeDataAttribute(value) {
+          return value.trim().toLowerCase()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-+|-+$/g, "");
+        }
+
+        function addProjectCard(project) {
+          const card = cardTemplate.content.cloneNode(true);
+          card.querySelector(".project-name").textContent = project.name;
+          card.querySelector(".project-owner").textContent = project.owner;
+          const status = card.querySelector(".project-status");
+          status.textContent = project.status;
+          status.dataset.status = normalizeDataAttribute(project.status);
+          card.querySelector(".project-activity").textContent = project.recentActivity;
+          const priority = card.querySelector(".project-priority");
+          priority.textContent = `Priority: ${project.priority}`;
+          priority.dataset.priority = normalizeDataAttribute(project.priority);
+
+          if (typeof project.summary === "string" && project.summary.trim()) {
+            const summary = card.querySelector(".project-summary");
+            summary.textContent = project.summary;
+            summary.hidden = false;
+          }
+
+          projectList.appendChild(card);
+        }
+
+        async function loadProjects() {
+          setState("loading");
+          try {
+            const response = await fetch("project-data.json", { cache: "no-store" });
+            if (!response.ok) {
+              throw new Error(`Project data request failed: ${response.status}`);
+            }
+
+            const data = await response.json();
+            if (!data || !Array.isArray(data.projects)) {
+              throw new Error("Project data must contain a projects array");
+            }
+
+            const validProjects = data.projects.filter(isValidProject);
+            projectList.replaceChildren();
+            if (validProjects.length === 0) {
+              projectCount.textContent = "";
+              setState("empty");
+              return;
+            }
+
+            validProjects.forEach(addProjectCard);
+            projectCount.textContent = `${validProjects.length} project${validProjects.length === 1 ? "" : "s"}`;
+            setState("ready");
+          } catch (error) {
+            projectList.replaceChildren();
+            projectCount.textContent = "";
+            setState("error");
+            console.error("Unable to load Project Pulse data.", error);
+          }
+        }
+
+        loadProjects();
+      })();
+    </script>
+  </body>
+</html>
